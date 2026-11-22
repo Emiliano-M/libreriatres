@@ -1037,6 +1037,126 @@ function libreriatres_clean_contacto_intro( $content ) {
 add_filter( 'the_content', 'libreriatres_clean_contacto_intro', 5 );
 
 /**
+ * Meta tags Open Graph y Twitter Card para previsualizaciones en WhatsApp y redes.
+ */
+function libreriatres_output_social_meta() {
+	if ( defined( 'WPSEO_VERSION' ) || defined( 'RANK_MATH_VERSION' ) || defined( 'AIOSEO_VERSION' ) ) {
+		return;
+	}
+
+	$site_name   = get_bloginfo( 'name' );
+	$title       = wp_get_document_title();
+	$description = get_bloginfo( 'description' );
+	$url         = is_singular() ? get_permalink() : home_url( add_query_arg( array(), $GLOBALS['wp']->request ?? '' ) );
+	$type        = 'website';
+	$img_id      = 0;
+	$price       = '';
+
+	if ( function_exists( 'is_product' ) && is_product() ) {
+		$product = wc_get_product( get_queried_object_id() );
+		if ( $product instanceof WC_Product ) {
+			$type  = 'product';
+			$title = $product->get_name() . ' – ' . $site_name;
+			$url   = get_permalink( $product->get_id() );
+			$raw   = $product->get_short_description();
+			if ( '' === trim( wp_strip_all_tags( (string) $raw ) ) ) {
+				$raw = $product->get_description();
+			}
+			$clean = trim( preg_replace( '/\s+/', ' ', wp_strip_all_tags( (string) $raw ) ) );
+			if ( '' !== $clean ) {
+				$description = wp_html_excerpt( $clean, 160, '…' );
+			} elseif ( '' !== $product->get_price() ) {
+				$description = sprintf(
+					'%s · $ %s en %s',
+					$product->get_name(),
+					number_format( (float) $product->get_price(), 0, ',', '.' ),
+					$site_name
+				);
+			}
+			$price  = (string) $product->get_price();
+			$img_id = (int) $product->get_image_id();
+			if ( ! $img_id ) {
+				$gallery = $product->get_gallery_image_ids();
+				if ( ! empty( $gallery ) ) {
+					$img_id = (int) $gallery[0];
+				}
+			}
+		}
+	} elseif ( function_exists( 'is_product_category' ) && is_product_category() ) {
+		$term = get_queried_object();
+		if ( $term instanceof WP_Term ) {
+			$url    = get_term_link( $term );
+			$img_id = (int) get_term_meta( $term->term_id, 'thumbnail_id', true );
+			if ( ! empty( $term->description ) ) {
+				$description = wp_html_excerpt( wp_strip_all_tags( $term->description ), 160, '…' );
+			}
+		}
+	} elseif ( is_singular() ) {
+		$img_id = (int) get_post_thumbnail_id();
+		$excerpt = get_the_excerpt();
+		if ( '' !== trim( (string) $excerpt ) ) {
+			$description = wp_html_excerpt( wp_strip_all_tags( $excerpt ), 160, '…' );
+		}
+	}
+
+	$img_url    = '';
+	$img_width  = 0;
+	$img_height = 0;
+
+	if ( $img_id ) {
+		$src = wp_get_attachment_image_src( $img_id, 'large' );
+		if ( ! $src ) {
+			$src = wp_get_attachment_image_src( $img_id, 'full' );
+		}
+		if ( ! empty( $src[0] ) ) {
+			$img_url    = $src[0];
+			$img_width  = (int) ( $src[1] ?? 0 );
+			$img_height = (int) ( $src[2] ?? 0 );
+		}
+	}
+
+	if ( '' === $img_url ) {
+		$img_url    = LIBRERIA_TRES_URI . '/assets/img/logo.png';
+		$img_width  = 519;
+		$img_height = 519;
+	}
+
+	if ( is_wp_error( $url ) || ! is_string( $url ) ) {
+		$url = home_url( '/' );
+	}
+
+	echo "\n<!-- Open Graph / WhatsApp preview -->\n";
+	echo '<meta property="og:locale" content="es_AR">' . "\n";
+	echo '<meta property="og:site_name" content="' . esc_attr( $site_name ) . '">' . "\n";
+	echo '<meta property="og:type" content="' . esc_attr( $type ) . '">' . "\n";
+	echo '<meta property="og:title" content="' . esc_attr( $title ) . '">' . "\n";
+	if ( '' !== trim( (string) $description ) ) {
+		echo '<meta property="og:description" content="' . esc_attr( $description ) . '">' . "\n";
+	}
+	echo '<meta property="og:url" content="' . esc_url( $url ) . '">' . "\n";
+	echo '<meta property="og:image" content="' . esc_url( $img_url ) . '">' . "\n";
+	if ( 0 === strpos( $img_url, 'https://' ) ) {
+		echo '<meta property="og:image:secure_url" content="' . esc_url( $img_url ) . '">' . "\n";
+	}
+	if ( $img_width > 0 && $img_height > 0 ) {
+		echo '<meta property="og:image:width" content="' . esc_attr( (string) $img_width ) . '">' . "\n";
+		echo '<meta property="og:image:height" content="' . esc_attr( (string) $img_height ) . '">' . "\n";
+	}
+	echo '<meta property="og:image:alt" content="' . esc_attr( $title ) . '">' . "\n";
+	if ( '' !== $price ) {
+		echo '<meta property="product:price:amount" content="' . esc_attr( $price ) . '">' . "\n";
+		echo '<meta property="product:price:currency" content="ARS">' . "\n";
+	}
+	echo '<meta name="twitter:card" content="summary_large_image">' . "\n";
+	echo '<meta name="twitter:title" content="' . esc_attr( $title ) . '">' . "\n";
+	if ( '' !== trim( (string) $description ) ) {
+		echo '<meta name="twitter:description" content="' . esc_attr( $description ) . '">' . "\n";
+	}
+	echo '<meta name="twitter:image" content="' . esc_url( $img_url ) . '">' . "\n";
+}
+add_action( 'wp_head', 'libreriatres_output_social_meta', 5 );
+
+/**
  * Sitemap / robots: nada extra.
  */
 function libreriatres_excerpt_more() {

@@ -2464,6 +2464,26 @@ textarea {
 	border-bottom: 0;
 }
 
+.woocommerce table.shop_table td.product-thumbnail {
+	width: 84px;
+	padding: 10px 12px;
+}
+
+.woocommerce table.shop_table td.product-thumbnail a {
+	display: inline-block;
+	line-height: 0;
+}
+
+.woocommerce table.shop_table td.product-thumbnail img {
+	width: 64px;
+	height: 64px;
+	object-fit: cover;
+	border-radius: var(--radius-sm);
+	border: 1px solid var(--line);
+	background: #fff;
+	display: block;
+}
+
 .cart_totals,
 .woocommerce-checkout-review-order {
 	background: var(--pink-50);
@@ -3135,7 +3155,7 @@ textarea {
 		letter-spacing: 0.16em;
 	}
 
-	.woocommerce table.shop_table {
+	.woocommerce table.shop_table:not(.shop_table_responsive) {
 		display: block;
 		overflow-x: auto;
 		white-space: nowrap;
@@ -3208,5 +3228,54 @@ textarea {
 	.products-grid,
 	.woocommerce ul.products {
 		grid-template-columns: 1fr;
+	}
+}
+
+/* Carrito en mobile: mostrar foto del producto y evitar texto pegado */
+@media (max-width: 768px) {
+	.woocommerce table.shop_table_responsive,
+	.woocommerce-page table.shop_table_responsive {
+		white-space: normal;
+	}
+
+	.woocommerce table.shop_table_responsive tr td.product-thumbnail,
+	.woocommerce-page table.shop_table_responsive tr td.product-thumbnail {
+		display: flex !important;
+		align-items: center;
+		justify-content: center;
+		width: 100%;
+		padding: 14px 16px 8px;
+		border-bottom: 0;
+		text-align: center;
+	}
+
+	.woocommerce table.shop_table_responsive tr td.product-thumbnail::before,
+	.woocommerce-page table.shop_table_responsive tr td.product-thumbnail::before {
+		display: none !important;
+	}
+
+	.woocommerce table.shop_table_responsive tr td.product-thumbnail img,
+	.woocommerce-page table.shop_table_responsive tr td.product-thumbnail img {
+		width: 88px;
+		height: 88px;
+		object-fit: cover;
+		border-radius: var(--radius-sm);
+		border: 1px solid var(--line);
+	}
+
+	.woocommerce table.shop_table_responsive tr td.product-name,
+	.woocommerce-page table.shop_table_responsive tr td.product-name {
+		display: flex;
+		justify-content: space-between;
+		align-items: flex-start;
+		gap: 12px;
+		white-space: normal;
+		text-align: right;
+	}
+
+	.woocommerce table.shop_table_responsive tr td.product-name::before,
+	.woocommerce-page table.shop_table_responsive tr td.product-name::before {
+		float: none;
+		flex-shrink: 0;
 	}
 }
