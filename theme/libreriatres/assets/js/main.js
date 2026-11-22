@@ -90,6 +90,28 @@
 
 	/* ------------------------------- Estado "en el carrito" de las cards */
 	/* El HTML puede venir cacheado (LiteSpeed): el estado se consulta por AJAX. */
+	function applyCartUI(ids, count) {
+		if (Array.isArray(ids)) {
+			doc.querySelectorAll('.product-card__in-cart').forEach(function (link) {
+				var id = parseInt(link.getAttribute('data-product-id'), 10);
+				var inCart = ids.indexOf(id) !== -1;
+
+				link.classList.toggle('is-hidden', !inCart);
+
+				var form = link.parentNode.querySelector(
+					'.product-card__cart[data-product-id="' + id + '"]'
+				);
+				if (form) form.classList.toggle('is-hidden', inCart);
+			});
+		}
+
+		if (typeof count === 'number' && !isNaN(count)) {
+			doc.querySelectorAll('[data-cart-count]').forEach(function (el) {
+				el.textContent = String(count);
+			});
+		}
+	}
+
 	function refreshCartState() {
 		var url = window.libreriatresData && window.libreriatresData.cartItems;
 		if (!url) return;
@@ -100,20 +122,7 @@
 			})
 			.then(function (data) {
 				if (!data || !data.success || !data.data) return;
-
-				var ids = data.data.ids || [];
-
-				doc.querySelectorAll('.product-card__in-cart').forEach(function (link) {
-					var id = parseInt(link.getAttribute('data-product-id'), 10);
-					var inCart = ids.indexOf(id) !== -1;
-
-					link.classList.toggle('is-hidden', !inCart);
-
-					var form = link.parentNode.querySelector(
-						'.product-card__cart[data-product-id="' + id + '"]'
-					);
-					if (form) form.classList.toggle('is-hidden', inCart);
-				});
+				applyCartUI(data.data.ids || [], data.data.count);
 			})
 			.catch(function () {
 				/* si falla, queda el boton de agregar */
@@ -121,6 +130,50 @@
 	}
 
 	refreshCartState();
+
+	/* Agregar al carrito desde cards por AJAX sin redirigir a /carrito/ */
+	doc.addEventListener('submit', function (e) {
+		var form = e.target.closest ? e.target.closest('.product-card__cart') : null;
+		if (!form) return;
+
+		var ajaxEndpoint = window.libreriatresData && window.libreriatresData.ajaxUrl;
+		var productId = form.getAttribute('data-product-id');
+		if (!ajaxEndpoint || !productId) return;
+
+		e.preventDefault();
+
+		var btn = form.querySelector('button[type="submit"]');
+		if (btn && btn.disabled) return;
+		if (btn) btn.disabled = true;
+
+		var body = new URLSearchParams();
+		body.append('action', 'libreriatres_add_to_cart');
+		body.append('product_id', productId);
+		body.append('quantity', '1');
+
+		fetch(ajaxEndpoint, {
+			method: 'POST',
+			credentials: 'same-origin',
+			headers: { 'Content-Type': 'application/x-www-form-urlencoded; charset=UTF-8' },
+			body: body.toString()
+		})
+			.then(function (r) {
+				return r.json();
+			})
+			.then(function (data) {
+				if (data && data.success && data.data) {
+					applyCartUI(data.data.ids || [], data.data.count);
+				} else {
+					form.submit();
+				}
+			})
+			.catch(function () {
+				form.submit();
+			})
+			.finally(function () {
+				if (btn) btn.disabled = false;
+			});
+	});
 
 	/* ------------------------------------------- Pedido por WhatsApp (carrito) */
 	var orderBtn = doc.querySelector('[data-wa-order]');

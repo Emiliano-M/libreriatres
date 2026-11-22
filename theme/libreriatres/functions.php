@@ -706,26 +706,98 @@ function libreriatres_is_woo() {
 }
 
 /**
- * Devuelve los ids de los productos que estan en el carrito.
+ * Evita que WooCommerce redirija automaticamente a /carrito/ al agregar un producto.
+ */
+function libreriatres_disable_cart_redirect() {
+	return 'no';
+}
+add_filter( 'pre_option_woocommerce_cart_redirect_after_add', 'libreriatres_disable_cart_redirect' );
+
+/**
+ * Devuelve los ids de los productos que estan en el carrito y la cantidad total.
  *
  * El HTML de la pagina puede venir de la cache (LiteSpeed), asi que el estado
  * "en el carrito" de las cards se consulta por AJAX en vez de renderizarlo.
  */
 function libreriatres_ajax_cart_items() {
-	$ids = array();
+	$ids   = array();
+	$count = 0;
 
-	if ( function_exists( 'WC' ) && WC()->cart ) {
-		foreach ( WC()->cart->get_cart() as $item ) {
-			if ( ! empty( $item['product_id'] ) ) {
-				$ids[] = (int) $item['product_id'];
+	if ( function_exists( 'WC' ) ) {
+		if ( function_exists( 'wc_load_cart' ) && null === WC()->cart ) {
+			wc_load_cart();
+		}
+		if ( WC()->cart ) {
+			$count = (int) WC()->cart->get_cart_contents_count();
+			foreach ( WC()->cart->get_cart() as $item ) {
+				if ( ! empty( $item['product_id'] ) ) {
+					$ids[] = (int) $item['product_id'];
+				}
 			}
 		}
 	}
 
-	wp_send_json_success( array( 'ids' => array_values( array_unique( $ids ) ) ) );
+	wp_send_json_success(
+		array(
+			'ids'   => array_values( array_unique( $ids ) ),
+			'count' => $count,
+		)
+	);
 }
 add_action( 'wp_ajax_libreriatres_cart_items', 'libreriatres_ajax_cart_items' );
 add_action( 'wp_ajax_nopriv_libreriatres_cart_items', 'libreriatres_ajax_cart_items' );
+
+/**
+ * Agrega un producto simple al carrito por AJAX sin redirigir a /carrito/.
+ */
+function libreriatres_ajax_add_to_cart() {
+	if ( ! function_exists( 'WC' ) ) {
+		wp_send_json_error( array( 'message' => 'WooCommerce no disponible.' ), 400 );
+	}
+
+	$product_id = isset( $_POST['product_id'] ) ? absint( $_POST['product_id'] ) : 0; // phpcs:ignore WordPress.Security.NonceVerification.Missing
+	$quantity   = isset( $_POST['quantity'] ) ? max( 1, absint( $_POST['quantity'] ) ) : 1; // phpcs:ignore WordPress.Security.NonceVerification.Missing
+
+	if ( ! $product_id ) {
+		wp_send_json_error( array( 'message' => 'Producto invalido.' ), 400 );
+	}
+
+	$product = wc_get_product( $product_id );
+	if ( ! $product || ! $product->is_purchasable() || ! $product->is_in_stock() ) {
+		wp_send_json_error( array( 'message' => 'Producto sin stock o no disponible.' ), 400 );
+	}
+
+	if ( function_exists( 'wc_load_cart' ) && ( null === WC()->cart || null === WC()->session ) ) {
+		wc_load_cart();
+	}
+
+	if ( WC()->session && ! WC()->session->has_session() ) {
+		WC()->session->set_customer_session_cookie( true );
+	}
+
+	$added = WC()->cart ? WC()->cart->add_to_cart( $product_id, $quantity ) : false;
+	if ( ! $added ) {
+		wp_send_json_error( array( 'message' => 'No se pudo agregar al carrito.' ), 400 );
+	}
+
+	do_action( 'woocommerce_ajax_added_to_cart', $product_id );
+
+	$ids = array();
+	foreach ( WC()->cart->get_cart() as $item ) {
+		if ( ! empty( $item['product_id'] ) ) {
+			$ids[] = (int) $item['product_id'];
+		}
+	}
+
+	wp_send_json_success(
+		array(
+			'ids'   => array_values( array_unique( $ids ) ),
+			'count' => (int) WC()->cart->get_cart_contents_count(),
+		)
+	);
+}
+add_action( 'wp_ajax_libreriatres_add_to_cart', 'libreriatres_ajax_add_to_cart' );
+add_action( 'wp_ajax_nopriv_libreriatres_add_to_cart', 'libreriatres_ajax_add_to_cart' );
 
 /**
  * Buscador en vivo de productos (AJAX).
