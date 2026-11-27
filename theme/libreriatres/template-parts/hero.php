@@ -91,9 +91,9 @@ $libreriatres_props = array(
 				</svg>
 
 				<h1 class="hero__title">
-					<span class="hero__title-line"><span class="hero__highlight"><?php esc_html_e( 'Todo lo que', 'libreriatres' ); ?></span></span>
-					<span class="hero__title-line"><?php esc_html_e( 'necesitás,', 'libreriatres' ); ?></span>
-					<span class="hero__title-line"><?php esc_html_e( 'en un solo lugar', 'libreriatres' ); ?></span>
+					<span class="hero__title-line hero__title-line--sans"><span class="hero__highlight"><?php esc_html_e( 'Todo lo que', 'libreriatres' ); ?></span></span>
+					<span class="hero__title-line hero__title-line--serif"><?php esc_html_e( 'necesitás,', 'libreriatres' ); ?></span>
+					<span class="hero__title-line hero__title-line--serif"><?php esc_html_e( 'en un solo lugar', 'libreriatres' ); ?></span>
 				</h1>
 
 				<svg class="hero__underline" viewBox="0 0 280 20" fill="none" aria-hidden="true" focusable="false">
