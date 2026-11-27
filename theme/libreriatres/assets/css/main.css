@@ -1121,16 +1121,6 @@ textarea {
 	animation: heroFloat3dA 6.6s ease-in-out -1.2s infinite;
 }
 
-.hero__prop--corrector {
-	top: 24%;
-	right: 13.5%;
-	width: clamp(78px, 7.6vw, 112px);
-	--depth: 0.8;
-}
-.hero__prop--corrector .hero__prop-img {
-	animation: heroFloat3dD 6.4s ease-in-out -2.8s infinite;
-}
-
 .hero__prop--cartuchera {
 	bottom: 2%;
 	right: 3.5%;
@@ -1167,7 +1157,7 @@ textarea {
 	font-weight: 600;
 	font-variation-settings: "opsz" 48;
 	font-size: clamp(36px, 5vw, 64px);
-	line-height: 1.06;
+	line-height: 0.94;
 	letter-spacing: -0.015em;
 	color: #2c1f26;
 }
@@ -1181,9 +1171,9 @@ textarea {
 	font-weight: 800;
 	font-variation-settings: normal;
 	font-size: 0.92em;
-	line-height: 1.08;
+	line-height: 0.98;
 	letter-spacing: -0.025em;
-	margin-bottom: 5px;
+	margin-bottom: 1px;
 }
 
 .hero__title-line--serif {
@@ -1196,14 +1186,14 @@ textarea {
 .hero__highlight {
 	position: relative;
 	display: inline-block;
-	padding: 2px 16px 6px;
+	padding: 0 16px 3px;
 	z-index: 1;
 }
 
 .hero__highlight::before {
 	content: "";
 	position: absolute;
-	inset: 6px 0 5px;
+	inset: 4px 0 3px;
 	background: #fad6e5;
 	border-radius: 6px;
 	transform: rotate(-0.5deg);
@@ -1389,7 +1379,6 @@ textarea {
 
 @media (max-width: 1120px) {
 	.hero__prop--lapicera,
-	.hero__prop--corrector,
 	.hero__prop--regla {
 		display: none;
 	}

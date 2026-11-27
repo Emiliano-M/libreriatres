@@ -56,11 +56,6 @@ $libreriatres_props = array(
 		'depth' => '0.95',
 	),
 	array(
-		'key'   => 'corrector',
-		'file'  => 'corrector.png',
-		'depth' => '0.8',
-	),
-	array(
 		'key'   => 'cartuchera',
 		'file'  => 'cartuchera.png',
 		'depth' => '0.7',
