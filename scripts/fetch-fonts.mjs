@@ -19,7 +19,7 @@ const FAMILIES = [
   'Poppins:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400',
   'Lora:ital,wght@1,600',
   'DM+Sans:wght@700;800',
-  'Fraunces:SOFT,WONK,opsz,wght@100,1,9..144,500..700',
+  'Bodoni+Moda:opsz,wght@6..96,500..700',
 ];
 
 const url =
