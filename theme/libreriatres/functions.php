@@ -1163,6 +1163,10 @@ function libreriatres_output_social_meta() {
 				$description = wp_html_excerpt( wp_strip_all_tags( $term->description ), 160, '…' );
 			}
 		}
+	} elseif ( is_page( 'impresiones' ) ) {
+		$img_id      = (int) get_post_thumbnail_id();
+		$title       = 'Servicio de Impresiones – ' . $site_name;
+		$description = '¿Necesitás imprimir tus archivos? ¡Nosotros te ayudamos! Enviá tu archivo y te cotizamos el trabajo según la cantidad de páginas.';
 	} elseif ( is_singular() ) {
 		$img_id = (int) get_post_thumbnail_id();
 		$excerpt = get_the_excerpt();
