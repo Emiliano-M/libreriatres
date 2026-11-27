@@ -1193,10 +1193,16 @@ textarea {
 .hero__highlight::before {
 	content: "";
 	position: absolute;
-	inset: 4px 0 3px;
-	background: #fad6e5;
-	border-radius: 6px;
-	transform: rotate(-0.5deg);
+	inset: 4px -2px 3px;
+	background: linear-gradient(
+		102deg,
+		rgba(255, 162, 205, 0.32) 0%,
+		rgba(255, 174, 212, 0.48) 10%,
+		rgba(255, 168, 208, 0.42) 90%,
+		rgba(255, 162, 205, 0.28) 100%
+	);
+	border-radius: 5px 10px 6px 9px / 9px 4px 8px 5px;
+	transform: rotate(-0.6deg) skewX(-6deg);
 	z-index: -1;
 }
 
