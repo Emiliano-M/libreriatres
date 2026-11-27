@@ -96,12 +96,6 @@ $libreriatres_props = array(
 						alt=""
 						fetchpriority="high"
 					>
-					<img
-						class="hero__trail"
-						src="<?php echo esc_url( $libreriatres_hero_asset( 'rastro-mariposa.png' ) ); ?>"
-						alt=""
-						decoding="async"
-					>
 				</div>
 			</div>
 
