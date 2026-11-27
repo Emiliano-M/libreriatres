@@ -327,7 +327,7 @@ function libreriatres_mobile_menu() {
 			}
 			?>
 			<div class="mobile-menu__contact">
-				<a href="tel:<?php echo esc_attr( preg_replace( '/\s+/', '', libreriatres_phone_display() ) ); ?>">
+				<a href="https://wa.me/<?php echo esc_attr( libreriatres_whatsapp_number() ); ?>" target="_blank" rel="noopener">
 					<?php echo libreriatres_icon( 'chat', 18 ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
 					<?php echo esc_html( libreriatres_phone_display() ); ?>
 				</a>
