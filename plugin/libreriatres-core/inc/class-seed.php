@@ -73,19 +73,16 @@ class Libreria_Tres_Core_Seed {
 				'content' => '<!-- wp:paragraph --><p>Todo lo que necesitás, en un solo lugar. Útiles escolares, papelería e impresiones para compartir todos los días.</p><!-- /wp:paragraph -->',
 			),
 			'impresiones'        => array(
-				'title'   => 'Impresiones',
-				'content' => '<!-- wp:paragraph --><p>En <strong>Librería Tres</strong> hacemos impresiones a medida para que lleves tus proyectos, tareas y tus ideas terminadas.</p><!-- /wp:paragraph -->
+				'title'   => 'Servicio de Impresiones',
+				'content' => '<!-- wp:paragraph --><p>¿Necesitás imprimir tus archivos? ¡Nosotros te ayudamos!</p><!-- /wp:paragraph -->
 
-<!-- wp:heading {"level":3} --><h3>Fotocopias</h3><!-- /wp:heading -->
-<!-- wp:list --><ul><li>Blanco y negro — desde $120 por hoja</li><li>Color — desde $350 por hoja</li><li>Copias A4 y A3</li></ul><!-- /wp:list -->
+<!-- wp:heading {"level":2} --><h2>¿Cómo solicitar una impresión?</h2><!-- /wp:heading -->
+<!-- wp:list {"ordered":true} --><ol><li>Enviá tu archivo y te cotizamos el trabajo según la cantidad de páginas.</li><li>Una vez aprobado el presupuesto, solicitamos una seña del 50% para confirmar el pedido o el pago completo.</li></ol><!-- /wp:list -->
 
-<!-- wp:heading {"level":3} --><h3>Impresiones digitales</h3><!-- /wp:heading -->
-<!-- wp:list --><ul><li>Plotter para afiches y cartelería</li><li>Fotografías, diplomas y credenciales</li><li>Invitaciones, agendas y cuadernos a medida</li></ul><!-- /wp:list -->
+<!-- wp:heading {"level":2} --><h2>Información importante</h2><!-- /wp:heading -->
+<!-- wp:list --><ul><li>Recomendamos enviar los archivos en formato PDF y listos para imprimir.</li><li>El tamaño que ves en pantalla no siempre coincide con el tamaño impreso. Si necesitás una medida específica, aclarala al realizar tu pedido.</li><li>La calidad de impresión depende del archivo recibido.</li><li>Las ediciones y modificaciones de archivos tienen un costo adicional.</li><li>Las fotos de DNI o cédulas pueden imprimirse en un tamaño diferente al original. Recomendamos enviar un escaneo.</li></ul><!-- /wp:list -->
 
-<!-- wp:heading {"level":3} --><h3>Acabados</h3><!-- /wp:heading -->
-<!-- wp:list --><ul><li>Encuadernación: espiral, tasté y wire-o</li><li>Plastificado y laminado</li><li>Perforado y grapado</li><li>Stickers y sellos</li></ul><!-- /wp:list -->
-
-<!-- wp:paragraph --><p>¿Necesitás algo puntual? <a href="#" data-wa-order>Consultanos por WhatsApp</a> y te pasamos el precio al instante.</p><!-- /wp:paragraph -->',
+<!-- wp:paragraph --><p>¡Gracias por elegir Librería Tres!</p><!-- /wp:paragraph -->',
 			),
 			'ofertas'            => array(
 				'title'   => 'Ofertas',

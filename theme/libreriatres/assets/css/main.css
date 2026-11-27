@@ -3709,3 +3709,146 @@ textarea {
 		flex-shrink: 0;
 	}
 }
+
+/* ------------------------------------------------- Landing de Impresiones */
+
+.print-landing__head {
+	text-align: center;
+	margin-bottom: 32px;
+}
+
+.print-landing__lead {
+	margin: 12px auto 0;
+	max-width: 52ch;
+	font-size: 18px;
+	color: var(--ink-soft);
+}
+
+.print-landing__grid {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr);
+	gap: 32px;
+	align-items: stretch;
+	width: 100%;
+}
+
+.print-card {
+	background: var(--pink-50);
+	border: 1px solid var(--line);
+	border-radius: var(--radius);
+	padding: 34px 36px;
+	display: flex;
+	flex-direction: column;
+	gap: 20px;
+}
+
+.print-card__title {
+	margin: 0;
+	font-size: 24px;
+	color: var(--berry);
+}
+
+.print-steps {
+	list-style: none;
+	margin: 0;
+	padding: 0;
+	display: flex;
+	flex-direction: column;
+	gap: 18px;
+}
+
+.print-steps li {
+	display: flex;
+	align-items: flex-start;
+	gap: 14px;
+}
+
+.print-steps__num {
+	width: 32px;
+	height: 32px;
+	border-radius: 50%;
+	background: var(--berry);
+	color: #fff;
+	font-weight: 600;
+	font-size: 15px;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	flex-shrink: 0;
+	margin-top: 2px;
+}
+
+.print-steps li p {
+	margin: 0;
+	font-size: 15.5px;
+	line-height: 1.55;
+	color: var(--ink);
+}
+
+.print-card__cta {
+	margin-top: auto;
+	padding-top: 8px;
+}
+
+.print-info-list {
+	list-style: none;
+	margin: 0;
+	padding: 0;
+	display: flex;
+	flex-direction: column;
+	gap: 14px;
+}
+
+.print-info-list li {
+	position: relative;
+	padding-left: 20px;
+	padding-bottom: 14px;
+	border-bottom: 1px solid var(--line);
+	font-size: 15px;
+	line-height: 1.55;
+	color: var(--ink);
+}
+
+.print-info-list li:last-child {
+	padding-bottom: 0;
+	border-bottom: 0;
+}
+
+.print-info-list li::before {
+	content: "";
+	position: absolute;
+	left: 0;
+	top: 9px;
+	width: 7px;
+	height: 7px;
+	border-radius: 50%;
+	background: var(--berry);
+}
+
+.print-landing__closing {
+	margin: 34px 0 0;
+	text-align: center;
+	font-family: var(--font-head);
+	font-size: 22px;
+	color: var(--berry);
+}
+
+@media (max-width: 900px) {
+	.print-landing__grid {
+		grid-template-columns: 1fr;
+		gap: 22px;
+	}
+
+	.print-card {
+		padding: 24px 22px;
+	}
+
+	.print-landing__lead {
+		font-size: 16px;
+	}
+
+	.print-card__cta .btn {
+		width: 100%;
+		justify-content: center;
+	}
+}
