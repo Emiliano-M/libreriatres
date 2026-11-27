@@ -767,4 +767,50 @@
 			syncPills();
 		});
 	});
+
+	/* ------------------------------------------- Hero 3D parallax suave */
+	var hero3d = doc.querySelector('[data-hero-3d]');
+	var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+	var finePointer = window.matchMedia && window.matchMedia('(pointer: fine)').matches;
+
+	if (hero3d && !reduceMotion && finePointer) {
+		var targetX = 0;
+		var targetY = 0;
+		var currentX = 0;
+		var currentY = 0;
+		var rafId = 0;
+
+		function tickHero3d() {
+			currentX += (targetX - currentX) * 0.1;
+			currentY += (targetY - currentY) * 0.1;
+			hero3d.style.setProperty('--hero-mx', currentX.toFixed(4));
+			hero3d.style.setProperty('--hero-my', currentY.toFixed(4));
+
+			if (Math.abs(targetX - currentX) > 0.002 || Math.abs(targetY - currentY) > 0.002) {
+				rafId = window.requestAnimationFrame(tickHero3d);
+			} else {
+				rafId = 0;
+			}
+		}
+
+		function scheduleHero3d() {
+			if (!rafId) {
+				rafId = window.requestAnimationFrame(tickHero3d);
+			}
+		}
+
+		hero3d.addEventListener('pointermove', function (e) {
+			var rect = hero3d.getBoundingClientRect();
+			if (!rect.width || !rect.height) return;
+			targetX = ((e.clientX - rect.left) / rect.width - 0.5) * 2;
+			targetY = ((e.clientY - rect.top) / rect.height - 0.5) * 2;
+			scheduleHero3d();
+		});
+
+		hero3d.addEventListener('pointerleave', function () {
+			targetX = 0;
+			targetY = 0;
+			scheduleHero3d();
+		});
+	}
 })();
