@@ -2634,8 +2634,42 @@ textarea {
 	float: none !important;
 	flex: 0 0 auto !important;
 	width: 100% !important;
-	max-width: 460px;
-	margin-left: auto;
+	max-width: none;
+	margin-left: 0;
+	padding: 28px 32px;
+}
+
+.woocommerce .cart_totals h2 {
+	font-size: 24px;
+	margin-bottom: 18px;
+}
+
+.woocommerce .cart_totals table.shop_table {
+	margin-bottom: 0;
+	background: #fff;
+}
+
+.woocommerce .cart_totals table.shop_table th {
+	font-size: 14px;
+	padding: 16px 20px;
+}
+
+.woocommerce .cart_totals table.shop_table td {
+	font-size: 17px;
+	padding: 16px 20px;
+	text-align: right;
+}
+
+.woocommerce .cart_totals table.shop_table tr.order-total th {
+	font-size: 15px;
+	font-weight: 700;
+	color: var(--ink);
+}
+
+.woocommerce .cart_totals table.shop_table tr.order-total td {
+	font-size: 22px;
+	font-weight: 700;
+	color: var(--berry);
 }
 
 .woocommerce .cart-form .cart {
