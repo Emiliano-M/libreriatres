@@ -19,7 +19,7 @@ const FAMILIES = [
   'Poppins:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400',
   'Lora:ital,wght@1,600',
   'DM+Sans:wght@700;800',
-  'Instrument+Serif:ital@0;1',
+  'DM+Serif+Display:ital@0;1',
 ];
 
 const url =
