@@ -79,12 +79,6 @@ $libreriatres_props = array(
 
 		<div class="hero__center">
 			<div class="hero__heading-wrap">
-				<svg class="hero__burst" viewBox="0 0 46 56" fill="none" aria-hidden="true" focusable="false">
-					<path d="M10 10L34 20" stroke="#e45c92" stroke-width="4.5" stroke-linecap="round"/>
-					<path d="M4 28L31 30" stroke="#e45c92" stroke-width="4.5" stroke-linecap="round"/>
-					<path d="M12 46L35 39" stroke="#e45c92" stroke-width="4.5" stroke-linecap="round"/>
-				</svg>
-
 				<h1 class="hero__title">
 					<span class="hero__title-line hero__title-line--sans"><span class="hero__highlight"><?php esc_html_e( 'Todo lo que', 'libreriatres' ); ?></span></span>
 					<span class="hero__title-line hero__title-line--serif"><?php esc_html_e( 'necesitás,', 'libreriatres' ); ?></span>
