@@ -1051,8 +1051,8 @@ textarea {
 }
 
 .hero__prop--cinta-verde {
-	bottom: 24%;
-	right: -1%;
+	top: 37%;
+	right: 1%;
 	width: clamp(135px, 14vw, 205px);
 	--depth: 0.4;
 }
@@ -1082,9 +1082,9 @@ textarea {
 }
 
 .hero__prop--lapicera {
-	top: 41%;
-	left: 2.5%;
-	width: clamp(92px, 9.5vw, 138px);
+	top: 35%;
+	left: 3%;
+	width: clamp(86px, 8.6vw, 126px);
 	--depth: 0.9;
 }
 .hero__prop--lapicera .hero__prop-img {
@@ -1092,9 +1092,9 @@ textarea {
 }
 
 .hero__prop--abrochadora {
-	bottom: 3%;
-	left: 6%;
-	width: clamp(102px, 10vw, 148px);
+	bottom: 2%;
+	left: 0.8%;
+	width: clamp(96px, 9.2vw, 138px);
 	--depth: 0.85;
 }
 .hero__prop--abrochadora .hero__prop-img {
