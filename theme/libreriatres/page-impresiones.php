@@ -33,6 +33,10 @@ get_header();
 							<span class="print-steps__num" aria-hidden="true">2</span>
 							<p><?php esc_html_e( 'Una vez aprobado el presupuesto, solicitamos una seña del 50% para confirmar el pedido o el pago completo.', 'libreriatres' ); ?></p>
 						</li>
+						<li>
+							<span class="print-steps__num" aria-hidden="true">3</span>
+							<p><?php esc_html_e( 'Retirá tu pedido y aboná el saldo restante al momento de la entrega.', 'libreriatres' ); ?></p>
+						</li>
 					</ol>
 
 					<div class="print-card__cta">

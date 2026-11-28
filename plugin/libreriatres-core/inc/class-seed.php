@@ -77,7 +77,7 @@ class Libreria_Tres_Core_Seed {
 				'content' => '<!-- wp:paragraph --><p>¿Necesitás imprimir tus archivos? ¡Nosotros te ayudamos!</p><!-- /wp:paragraph -->
 
 <!-- wp:heading {"level":2} --><h2>¿Cómo solicitar una impresión?</h2><!-- /wp:heading -->
-<!-- wp:list {"ordered":true} --><ol><li>Enviá tu archivo y te cotizamos el trabajo según la cantidad de páginas.</li><li>Una vez aprobado el presupuesto, solicitamos una seña del 50% para confirmar el pedido o el pago completo.</li></ol><!-- /wp:list -->
+<!-- wp:list {"ordered":true} --><ol><li>Enviá tu archivo y te cotizamos el trabajo según la cantidad de páginas.</li><li>Una vez aprobado el presupuesto, solicitamos una seña del 50% para confirmar el pedido o el pago completo.</li><li>Retirá tu pedido y aboná el saldo restante al momento de la entrega.</li></ol><!-- /wp:list -->
 
 <!-- wp:heading {"level":2} --><h2>Información importante</h2><!-- /wp:heading -->
 <!-- wp:list --><ul><li>Recomendamos enviar los archivos en formato PDF y listos para imprimir.</li><li>El tamaño que ves en pantalla no siempre coincide con el tamaño impreso. Si necesitás una medida específica, aclarala al realizar tu pedido.</li><li>La calidad de impresión depende del archivo recibido.</li><li>Las ediciones y modificaciones de archivos tienen un costo adicional.</li><li>Las fotos de DNI o cédulas pueden imprimirse en un tamaño diferente al original. Recomendamos enviar un escaneo.</li></ul><!-- /wp:list -->
