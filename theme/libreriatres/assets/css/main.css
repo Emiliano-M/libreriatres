@@ -3766,7 +3766,9 @@ textarea {
 .print-card__cta {
 	margin-top: 26px;
 	display: flex;
-	justify-content: center;
+	flex-direction: column;
+	align-items: center;
+	gap: 12px;
 }
 
 .print-info-list {

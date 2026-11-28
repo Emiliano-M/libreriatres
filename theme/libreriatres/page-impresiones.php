@@ -41,15 +41,23 @@ get_header();
 
 					<div class="print-card__cta">
 						<?php
-						$libreriatres_print_wa = add_query_arg(
+						$libreriatres_print_wa  = add_query_arg(
 							'text',
 							rawurlencode( __( '¡Hola! Quiero solicitar una impresión y enviar mi archivo para cotizar.', 'libreriatres' ) ),
 							'https://wa.me/' . libreriatres_whatsapp_number()
 						);
+						$libreriatres_print_cat = get_term_link( 'impresiones', 'product_cat' );
+						if ( is_wp_error( $libreriatres_print_cat ) || ! is_string( $libreriatres_print_cat ) ) {
+							$libreriatres_print_cat = home_url( '/categoria-producto/impresiones/' );
+						}
 						?>
 						<a class="btn btn--whatsapp" href="<?php echo esc_url( $libreriatres_print_wa ); ?>" target="_blank" rel="noopener" data-wa="1">
 							<span class="btn__icon" aria-hidden="true"><?php echo libreriatres_icon( 'whatsapp' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></span>
 							<span class="btn__label"><?php esc_html_e( 'Enviar archivo por WhatsApp', 'libreriatres' ); ?></span>
+						</a>
+						<a class="btn btn--outline" href="<?php echo esc_url( $libreriatres_print_cat ); ?>">
+							<span class="btn__icon" aria-hidden="true"><?php echo libreriatres_icon( 'printer', 18 ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></span>
+							<span class="btn__label"><?php esc_html_e( 'Ver productos de Impresiones', 'libreriatres' ); ?></span>
 						</a>
 					</div>
 				</section>
