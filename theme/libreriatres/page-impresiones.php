@@ -57,7 +57,7 @@ get_header();
 						</a>
 						<a class="btn btn--outline" href="<?php echo esc_url( $libreriatres_print_cat ); ?>">
 							<span class="btn__icon" aria-hidden="true"><?php echo libreriatres_icon( 'printer', 18 ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></span>
-							<span class="btn__label"><?php esc_html_e( 'Ver productos de Impresiones', 'libreriatres' ); ?></span>
+							<span class="btn__label"><?php esc_html_e( 'Ver precios de impresiones', 'libreriatres' ); ?></span>
 						</a>
 					</div>
 				</section>
