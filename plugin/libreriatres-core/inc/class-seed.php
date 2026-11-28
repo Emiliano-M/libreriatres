@@ -86,15 +86,7 @@ class Libreria_Tres_Core_Seed {
 			),
 			'ofertas'            => array(
 				'title'   => 'Ofertas',
-				'content' => '<!-- wp:paragraph --><p>Combos pensados para que vengas con todo resuelto. Consultá los combos por WhatsApp: se arman a medida según lo que necesitás.</p><!-- /wp:paragraph -->
-
-<!-- wp:heading {"level":3} --><h3>Combo Escuela</h3><!-- /wp:heading -->
-<!-- wp:list --><ul><li>1 cuaderno espiral A4 + 1 cuaderno A5</li><li>1 carpeta N°3</li><li>Lápices de colores y reslatadores</li></ul><!-- /wp:list -->
-
-<!-- wp:heading {"level":3} --><h3>Combo útiles</h3><!-- /wp:heading -->
-<!-- wp:list --><ul><li>Fibras, resaltadores y sharpers</li><li>Blocks, plasticeras y repasadores</li></ul><!-- /wp:list -->
-
-<!-- wp:paragraph --><p>Los precios de los combos pueden variar según el stock. <a href="#" data-wa-order>Escribinos</a> y te armamos el tuyo.</p><!-- /wp:paragraph -->',
+				'content' => '<!-- wp:paragraph --><p>Todos los productos con descuento vigente en Librería Tres.</p><!-- /wp:paragraph -->',
 			),
 			'contacto'           => array(
 				'title'   => 'Contacto',

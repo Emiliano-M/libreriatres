@@ -1093,6 +1093,10 @@ function libreriatres_body_class( $classes ) {
 	if ( ! is_active_sidebar( 'sidebar-1' ) ) {
 		$classes[] = 'no-sidebar';
 	}
+	if ( is_page( 'ofertas' ) ) {
+		$classes[] = 'woocommerce';
+		$classes[] = 'woocommerce-page';
+	}
 	return $classes;
 }
 add_filter( 'body_class', 'libreriatres_body_class' );
@@ -1167,6 +1171,10 @@ function libreriatres_output_social_meta() {
 		$img_id      = (int) get_post_thumbnail_id();
 		$title       = 'Servicio de Impresiones – ' . $site_name;
 		$description = '¿Necesitás imprimir tus archivos? ¡Nosotros te ayudamos! Enviá tu archivo y te cotizamos el trabajo según la cantidad de páginas.';
+	} elseif ( is_page( 'ofertas' ) ) {
+		$img_id      = (int) get_post_thumbnail_id();
+		$title       = 'Ofertas – ' . $site_name;
+		$description = 'Todos los productos con descuento disponible en Librería Tres.';
 	} elseif ( is_singular() ) {
 		$img_id = (int) get_post_thumbnail_id();
 		$excerpt = get_the_excerpt();

@@ -3764,8 +3764,9 @@ textarea {
 }
 
 .print-card__cta {
-	margin-top: auto;
-	padding-top: 8px;
+	margin-top: 26px;
+	display: flex;
+	justify-content: center;
 }
 
 .print-info-list {
@@ -3829,4 +3830,45 @@ textarea {
 		width: 100%;
 		justify-content: center;
 	}
+}
+
+/* ------------------------------------------------- Categoría dinámica Ofertas */
+
+.offers-toolbar {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 16px;
+	flex-wrap: wrap;
+	margin: 8px 0 24px;
+}
+
+.offers-toolbar .woocommerce-result-count,
+.offers-toolbar .woocommerce-ordering {
+	float: none;
+	margin: 0;
+}
+
+.offers-empty {
+	background: var(--pink-50);
+	border: 1px solid var(--line);
+	border-radius: var(--radius);
+	padding: 36px 28px;
+	text-align: center;
+	margin-top: 16px;
+}
+
+.offers-empty p {
+	margin: 0 auto 22px;
+	max-width: 52ch;
+	font-size: 16px;
+	color: var(--ink-soft);
+}
+
+.offers-empty__actions {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	flex-wrap: wrap;
+	gap: 12px;
 }
