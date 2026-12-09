@@ -351,6 +351,7 @@ class Libreria_Tres_Core_Admin {
 		$insta           = (string) get_option( 'libreriatres_instagram', 'libreria.tres' );
 		$display_address = ( '' !== $maps_opt && 0 !== strpos( $maps_opt, 'http' ) ) ? $maps_opt : $address;
 		$fallback_q      = '' !== $display_address ? $display_address : 'Rafael de Sanzio 5637, B1839GMG 9 de Abril, Provincia de Buenos Aires';
+		$display_address = '' !== $display_address ? rtrim( $display_address, '. ' ) . '.' : '';
 
 		if ( '' !== $maps_opt && 0 === strpos( $maps_opt, 'http' ) && ( false !== strpos( $maps_opt, 'embed' ) || false !== strpos( $maps_opt, 'output=embed' ) ) ) {
 			$map_embed_url = $maps_opt;
