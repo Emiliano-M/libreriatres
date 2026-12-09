@@ -27,7 +27,7 @@ get_header();
 					<ol class="print-steps">
 						<li>
 							<span class="print-steps__num" aria-hidden="true">1</span>
-							<p><?php esc_html_e( 'Enviá tu archivo y te cotizamos el trabajo según la cantidad de páginas.', 'libreriatres' ); ?></p>
+							<p><?php esc_html_e( 'Enviá tu archivo y te cotizamos el trabajo según la cantidad de páginas del archivo.', 'libreriatres' ); ?></p>
 						</li>
 						<li>
 							<span class="print-steps__num" aria-hidden="true">2</span>

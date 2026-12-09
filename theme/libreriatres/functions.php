@@ -1170,7 +1170,7 @@ function libreriatres_output_social_meta() {
 	} elseif ( is_page( 'impresiones' ) ) {
 		$img_id      = (int) get_post_thumbnail_id();
 		$title       = 'Servicio de Impresiones – ' . $site_name;
-		$description = '¿Necesitás imprimir tus archivos? ¡Nosotros te ayudamos! Enviá tu archivo y te cotizamos el trabajo según la cantidad de páginas.';
+		$description = '¿Necesitás imprimir tus archivos? ¡Nosotros te ayudamos! Enviá tu archivo y te cotizamos el trabajo según la cantidad de páginas del archivo.';
 	} elseif ( is_page( 'ofertas' ) ) {
 		$img_id      = (int) get_post_thumbnail_id();
 		$title       = 'Ofertas – ' . $site_name;

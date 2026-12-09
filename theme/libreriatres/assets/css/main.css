@@ -3757,11 +3757,17 @@ textarea {
 	margin-bottom: 32px;
 }
 
+.print-landing__head .page-title {
+	text-wrap: balance;
+}
+
 .print-landing__lead {
 	margin: 12px auto 0;
-	max-width: 52ch;
+	max-width: 44ch;
 	font-size: 18px;
+	line-height: 1.45;
 	color: var(--ink-soft);
+	text-wrap: balance;
 }
 
 .print-landing__grid {
@@ -3784,8 +3790,13 @@ textarea {
 
 .print-card__title {
 	margin: 0;
-	font-size: 24px;
+	font-size: clamp(20px, 2.2vw, 24px);
+	line-height: 1.2;
 	color: var(--berry);
+	text-align: center;
+	text-wrap: balance;
+	padding-bottom: 14px;
+	border-bottom: 1px solid var(--line);
 }
 
 .print-steps {
