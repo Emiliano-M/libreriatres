@@ -343,13 +343,14 @@ class Libreria_Tres_Core_Admin {
 	 * Shortcode de contacto: datos + formulario que deriva a WhatsApp.
 	 */
 	public static function contacto_shortcode() {
-		$whatsapp  = preg_replace( '/\D+/', '', (string) get_option( 'libreriatres_whatsapp', '5491178195270' ) );
-		$phone     = (string) get_option( 'libreriatres_phone', '11 7819 5270' );
-		$address   = (string) get_option( 'libreriatres_address', '9 de Abril, Esteban Echeverría' );
-		$maps_opt  = trim( (string) get_option( 'libreriatres_maps_url', '' ) );
-		$hours     = (string) get_option( 'libreriatres_hours', 'Lunes a Sábados 14 a 22 hs' );
-		$insta     = (string) get_option( 'libreriatres_instagram', 'libreria.tres' );
-		$fallback_q = trim( $address ) !== '' ? $address . ', Buenos Aires, Argentina' : '9 de Abril, Esteban Echeverría, Buenos Aires, Argentina';
+		$whatsapp        = preg_replace( '/\D+/', '', (string) get_option( 'libreriatres_whatsapp', '5491178195270' ) );
+		$phone           = (string) get_option( 'libreriatres_phone', '11 7819 5270' );
+		$address         = trim( (string) get_option( 'libreriatres_address', 'Rafael de Sanzio 5637, B1839GMG 9 de Abril, Provincia de Buenos Aires' ) );
+		$maps_opt        = trim( (string) get_option( 'libreriatres_maps_url', '' ) );
+		$hours           = (string) get_option( 'libreriatres_hours', 'Lunes a Sábados 14 a 22 hs' );
+		$insta           = (string) get_option( 'libreriatres_instagram', 'libreria.tres' );
+		$display_address = ( '' !== $maps_opt && 0 !== strpos( $maps_opt, 'http' ) ) ? $maps_opt : $address;
+		$fallback_q      = '' !== $display_address ? $display_address : 'Rafael de Sanzio 5637, B1839GMG 9 de Abril, Provincia de Buenos Aires';
 
 		if ( '' !== $maps_opt && 0 === strpos( $maps_opt, 'http' ) && ( false !== strpos( $maps_opt, 'embed' ) || false !== strpos( $maps_opt, 'output=embed' ) ) ) {
 			$map_embed_url = $maps_opt;
@@ -367,7 +368,7 @@ class Libreria_Tres_Core_Admin {
 				<h3><?php esc_html_e( 'Escribinos', 'libreriatres-core' ); ?></h3>
 				<ul class="contact-list">
 					<li><strong><?php esc_html_e( 'WhatsApp', 'libreriatres-core' ); ?></strong>: <a href="https://wa.me/<?php echo esc_attr( $whatsapp ); ?>" target="_blank" rel="noopener"><?php echo esc_html( $phone ); ?></a></li>
-					<li><strong><?php esc_html_e( 'Dirección', 'libreriatres-core' ); ?></strong>: <?php echo esc_html( $address ); ?></li>
+					<li><strong><?php esc_html_e( 'Dirección', 'libreriatres-core' ); ?></strong>: <?php echo esc_html( $display_address ); ?></li>
 					<li><strong><?php esc_html_e( 'Horarios', 'libreriatres-core' ); ?></strong>: <?php echo esc_html( $hours ); ?></li>
 					<li><strong>Instagram</strong>: <a href="https://www.instagram.com/<?php echo esc_attr( ltrim( $insta, '@' ) ); ?>/" target="_blank" rel="noopener">@<?php echo esc_html( $insta ); ?></a></li>
 				</ul>
@@ -395,7 +396,7 @@ class Libreria_Tres_Core_Admin {
 						<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
 						<span><?php esc_html_e( 'Dónde encontrarnos', 'libreriatres-core' ); ?></span>
 					</h3>
-					<p class="contact-map-card__address"><?php echo esc_html( $address ); ?></p>
+					<p class="contact-map-card__address"><?php echo esc_html( $display_address ); ?></p>
 				</div>
 				<a class="contact-map-card__link" href="<?php echo esc_url( $map_link_url ); ?>" target="_blank" rel="noopener">
 					<?php esc_html_e( 'Abrir en Google Maps', 'libreriatres-core' ); ?> &rarr;

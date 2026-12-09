@@ -21,7 +21,7 @@ class Libreria_Tres_Core_Options {
 		$defaults = array(
 			'libreriatres_whatsapp'        => '5491178195270',
 			'libreriatres_phone'           => '11 7819 5270',
-			'libreriatres_address'         => '9 de Abril, Esteban Echeverría',
+			'libreriatres_address'         => 'Rafael de Sanzio 5637, B1839GMG 9 de Abril, Provincia de Buenos Aires',
 			'libreriatres_hours'           => 'Lunes a Sábados 14 a 22 hs (verano con cita)',
 			'libreriatres_instagram'       => 'libreria.tres',
 			'libreriatres_instagram_shots' => array( 1, 2, 3, 4 ),
