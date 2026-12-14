@@ -155,6 +155,29 @@ function libreriatres_address() {
 	return (string) get_option( 'libreriatres_address', '9 de Abril, Esteban Echeverría' );
 }
 
+/**
+ * Link a Google Maps con la ubicacion del local.
+ */
+function libreriatres_maps_link() {
+	$maps_opt = trim( (string) get_option( 'libreriatres_maps_url', '' ) );
+	$address  = trim( (string) get_option( 'libreriatres_address', '' ) );
+	$default  = 'Rafael de Sanzio 5637, B1839GMG 9 de Abril, Provincia de Buenos Aires';
+
+	if ( '' !== $maps_opt && 0 === strpos( $maps_opt, 'http' ) && false === strpos( $maps_opt, 'output=embed' ) ) {
+		return $maps_opt;
+	}
+
+	if ( '' !== $maps_opt && 0 !== strpos( $maps_opt, 'http' ) ) {
+		$query = $maps_opt;
+	} elseif ( '' !== $address && false !== stripos( $address, 'Rafael de Sanzio' ) ) {
+		$query = $address;
+	} else {
+		$query = $default;
+	}
+
+	return 'https://www.google.com/maps/search/?api=1&query=' . rawurlencode( $query );
+}
+
 function libreriatres_hours() {
 	return (string) get_option( 'libreriatres_hours', 'Lunes a Sábados 14 a 22 hs (verano con cita)' );
 }
@@ -360,7 +383,10 @@ function libreriatres_mobile_menu() {
 					<?php echo libreriatres_icon( 'chat', 18 ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
 					<?php echo esc_html( libreriatres_phone_display() ); ?>
 				</a>
-				<span><?php echo libreriatres_icon( 'pin', 18 ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?> <?php echo esc_html( libreriatres_address() ); ?></span>
+				<a href="<?php echo esc_url( libreriatres_maps_link() ); ?>" target="_blank" rel="noopener">
+					<?php echo libreriatres_icon( 'pin', 18 ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
+					<?php echo esc_html( libreriatres_address() ); ?>
+				</a>
 			</div>
 		</div>
 	</div>
