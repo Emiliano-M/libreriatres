@@ -24,6 +24,8 @@ define( 'LIBRERIA_TRES_VERSION', '1.0.0' );
 define( 'LIBRERIA_TRES_DIR', get_template_directory() );
 define( 'LIBRERIA_TRES_URI', get_template_directory_uri() );
 
+require_once LIBRERIA_TRES_DIR . '/inc/search-boost.php';
+
 /* -------------------------------------------------------------------------
  * Setup
  * ---------------------------------------------------------------------- */
@@ -816,11 +818,12 @@ function libreriatres_ajax_live_search() {
 	}
 
 	$args = array(
-		'post_type'      => 'product',
-		'post_status'    => 'publish',
-		'posts_per_page' => 6,
-		's'              => $term,
-		'orderby'        => 'relevance',
+		'post_type'                   => 'product',
+		'post_status'                 => 'publish',
+		'posts_per_page'              => 30,
+		's'                           => $term,
+		'orderby'                     => 'relevance',
+		'libreriatres_product_search' => true,
 	);
 
 	if ( class_exists( 'WooCommerce' ) ) {
@@ -834,53 +837,85 @@ function libreriatres_ajax_live_search() {
 		);
 	}
 
-	$query = new WP_Query( $args );
-	$items = array();
+	$query        = new WP_Query( $args );
+	$posts        = is_array( $query->posts ) ? $query->posts : array();
+	$total        = (int) $query->found_posts;
+	$fuzzy_scores = array();
 
-	if ( $query->have_posts() ) {
-		while ( $query->have_posts() ) {
-			$query->the_post();
-			$product_id = get_the_ID();
-			$product    = function_exists( 'wc_get_product' ) ? wc_get_product( $product_id ) : null;
-
-			// Imagen en miniatura
-			$thumb = '';
-			if ( has_post_thumbnail( $product_id ) ) {
-				$thumb = get_the_post_thumbnail_url( $product_id, 'thumbnail' );
-			}
-			if ( ! $thumb && function_exists( 'wc_placeholder_img_src' ) ) {
-				$thumb = wc_placeholder_img_src( 'thumbnail' );
-			}
-
-			// Precio
-			$price_html = '';
-			if ( $product ) {
-				$price_html = $product->get_price_html();
-			} else {
-				$price = get_post_meta( $product_id, '_price', true );
-				if ( '' !== $price ) {
-					$price_html = '$' . number_format( (float) $price, 0, ',', '.' );
-				}
-			}
-
-			// Categoria principal
-			$category = '';
-			$cats     = get_the_terms( $product_id, 'product_cat' );
-			if ( ! empty( $cats ) && ! is_wp_error( $cats ) ) {
-				$category = $cats[0]->name;
-			}
-
-			$items[] = array(
-				'id'         => $product_id,
-				'title'      => html_entity_decode( get_the_title(), ENT_QUOTES, 'UTF-8' ),
-				'url'        => get_permalink( $product_id ),
-				'thumb'      => $thumb,
-				'price_html' => $price_html,
-				'category'   => $category,
-				'in_stock'   => $product ? $product->is_in_stock() : true,
-			);
+	if ( count( $posts ) < 3 && function_exists( 'libreriatres_fuzzy_find_product_ids' ) ) {
+		$existing_ids = array();
+		foreach ( $posts as $p ) {
+			$existing_ids[ (int) $p->ID ] = true;
 		}
-		wp_reset_postdata();
+
+		$fuzzy_scores = libreriatres_fuzzy_find_product_ids( $term, $existing_ids, 20 );
+		if ( ! empty( $fuzzy_scores ) ) {
+			$top_ids     = array_keys( $fuzzy_scores );
+			$fuzzy_posts = get_posts(
+				array(
+					'post_type'        => 'product',
+					'post_status'      => 'publish',
+					'post__in'         => $top_ids,
+					'orderby'          => 'post__in',
+					'posts_per_page'   => count( $top_ids ),
+					'suppress_filters' => true,
+				)
+			);
+
+			if ( ! empty( $fuzzy_posts ) ) {
+				$posts  = array_merge( $posts, $fuzzy_posts );
+				$total += count( $fuzzy_posts );
+			}
+		}
+	}
+
+	if ( function_exists( 'libreriatres_sort_search_posts' ) ) {
+		$posts = libreriatres_sort_search_posts( $posts, $term, $fuzzy_scores );
+	}
+
+	$top_posts = array_slice( $posts, 0, 6 );
+	$items     = array();
+
+	foreach ( $top_posts as $post_obj ) {
+		$product_id = (int) $post_obj->ID;
+		$product    = function_exists( 'wc_get_product' ) ? wc_get_product( $product_id ) : null;
+
+		// Imagen en miniatura
+		$thumb = '';
+		if ( has_post_thumbnail( $product_id ) ) {
+			$thumb = get_the_post_thumbnail_url( $product_id, 'thumbnail' );
+		}
+		if ( ! $thumb && function_exists( 'wc_placeholder_img_src' ) ) {
+			$thumb = wc_placeholder_img_src( 'thumbnail' );
+		}
+
+		// Precio
+		$price_html = '';
+		if ( $product ) {
+			$price_html = $product->get_price_html();
+		} else {
+			$price = get_post_meta( $product_id, '_price', true );
+			if ( '' !== $price ) {
+				$price_html = '$' . number_format( (float) $price, 0, ',', '.' );
+			}
+		}
+
+		// Categoria principal
+		$category = '';
+		$cats     = get_the_terms( $product_id, 'product_cat' );
+		if ( ! empty( $cats ) && ! is_wp_error( $cats ) ) {
+			$category = $cats[0]->name;
+		}
+
+		$items[] = array(
+			'id'         => $product_id,
+			'title'      => html_entity_decode( get_the_title( $product_id ), ENT_QUOTES, 'UTF-8' ),
+			'url'        => get_permalink( $product_id ),
+			'thumb'      => $thumb,
+			'price_html' => $price_html,
+			'category'   => $category,
+			'in_stock'   => $product ? $product->is_in_stock() : true,
+		);
 	}
 
 	$view_all_url = add_query_arg(
@@ -894,7 +929,7 @@ function libreriatres_ajax_live_search() {
 	wp_send_json_success(
 		array(
 			'products'     => $items,
-			'total'        => (int) $query->found_posts,
+			'total'        => $total,
 			'view_all_url' => esc_url( $view_all_url ),
 		)
 	);
