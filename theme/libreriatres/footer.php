@@ -42,6 +42,14 @@
 						<?php echo libreriatres_icon( 'instagram', 18 ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
 						<a href="<?php echo esc_url( libreriatres_instagram_link() ); ?>" target="_blank" rel="noopener">@<?php echo esc_html( libreriatres_instagram() ); ?></a>
 					</li>
+					<li>
+						<?php echo libreriatres_icon( 'tiktok', 18 ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
+						<a href="<?php echo esc_url( libreriatres_tiktok_link() ); ?>" target="_blank" rel="noopener">@<?php echo esc_html( libreriatres_tiktok() ); ?></a>
+					</li>
+					<li>
+						<?php echo libreriatres_icon( 'facebook', 18 ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
+						<a href="<?php echo esc_url( libreriatres_facebook_link() ); ?>" target="_blank" rel="noopener"><?php esc_html_e( 'Librería Tres', 'libreriatres' ); ?></a>
+					</li>
 				</ul>
 				<?php echo libreriatres_whatsapp_link( __( 'Hola! Quiero hacer una consulta.', 'libreriatres' ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
 			</div>

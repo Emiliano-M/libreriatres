@@ -1828,12 +1828,12 @@ textarea {
 
 .insta__title {
 	font-size: clamp(26px, 3vw, 38px);
-	margin-bottom: 8px;
+	margin-bottom: 14px;
 }
 
 .insta__text {
 	color: var(--ink-soft);
-	margin-bottom: 18px;
+	margin-bottom: 14px;
 }
 
 .insta__handle {

@@ -14,7 +14,7 @@ $libreriatres_items = array(
 	array(
 		'icon'  => 'shield',
 		'title' => __( 'Productos de calidad', 'libreriatres' ),
-		'text'  => __( 'Marcas y marcas registradas', 'libreriatres' ),
+		'text'  => __( 'Marcas registradas', 'libreriatres' ),
 	),
 	array(
 		'icon'  => 'truck',

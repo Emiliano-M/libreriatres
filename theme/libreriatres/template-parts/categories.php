@@ -35,6 +35,7 @@ $libreriatres_fixed_cats = array(
 		'name'  => __( 'Ofertas y combos', 'libreriatres' ),
 		'icon'  => 'gift',
 		'color' => 'cats-grid__item--c4',
+		'url'   => home_url( '/ofertas/' ),
 	),
 );
 ?>
@@ -43,14 +44,18 @@ $libreriatres_fixed_cats = array(
 		<ul class="cats-grid">
 			<?php foreach ( $libreriatres_fixed_cats as $libreriatres_cat ) : ?>
 				<?php
-				$libreriatres_term = get_term_by( 'slug', $libreriatres_cat['slug'], 'product_cat' );
-				if ( ! $libreriatres_term || is_wp_error( $libreriatres_term ) ) {
-					$libreriatres_term = get_term_by( 'name', $libreriatres_cat['name'], 'product_cat' );
-				}
+				if ( ! empty( $libreriatres_cat['url'] ) ) {
+					$libreriatres_url = $libreriatres_cat['url'];
+				} else {
+					$libreriatres_term = get_term_by( 'slug', $libreriatres_cat['slug'], 'product_cat' );
+					if ( ! $libreriatres_term || is_wp_error( $libreriatres_term ) ) {
+						$libreriatres_term = get_term_by( 'name', $libreriatres_cat['name'], 'product_cat' );
+					}
 
-				$libreriatres_url = ( $libreriatres_term && ! is_wp_error( $libreriatres_term ) )
-					? get_term_link( $libreriatres_term )
-					: home_url( '/categoria-producto/' . $libreriatres_cat['slug'] . '/' );
+					$libreriatres_url = ( $libreriatres_term && ! is_wp_error( $libreriatres_term ) )
+						? get_term_link( $libreriatres_term )
+						: home_url( '/categoria-producto/' . $libreriatres_cat['slug'] . '/' );
+				}
 				?>
 				<li class="cats-grid__item <?php echo esc_attr( $libreriatres_cat['color'] ); ?>">
 					<a class="cats-grid__link" href="<?php echo esc_url( $libreriatres_url ); ?>">
