@@ -399,7 +399,8 @@ class Libreria_Tres_Core_Instagram {
 	/* ------------------------------------------------------------------ */
 
 	/**
-	 * Descarga el feed desde la Graph API de Instagram.
+	 * Descarga el feed desde la Graph API de Instagram (soporta tanto tokens IGAA...
+	 * de Instagram Login como tokens EAA... de Unified Login / Facebook Graph API).
 	 *
 	 * @return array|WP_Error
 	 */
@@ -410,17 +411,25 @@ class Libreria_Tres_Core_Instagram {
 			return new WP_Error( 'sin_token', __( 'Falta el token de Instagram.', 'libreriatres-core' ) );
 		}
 
-		// Renueva automaticamente el token de larga duracion cada 15 dias para que no venza a los 60 dias.
-		$token = self::maybe_refresh_token( $token );
+		$is_fb_token = 0 === strpos( $token, 'EAA' );
+
+		// Renueva automaticamente el token de larga duracion de Instagram Login cada 15 dias.
+		if ( ! $is_fb_token ) {
+			$token = self::maybe_refresh_token( $token );
+		}
 
 		$version = trim( (string) get_option( 'libreriatres_instagram_version', 'v22.0' ) );
 		$fields  = 'id,caption,media_type,media_url,permalink,thumbnail_url,timestamp';
 
-		$response = self::request( $version, $fields, $token );
+		if ( $is_fb_token ) {
+			$response = self::request_facebook_graph( $version, $fields, $token );
+		} else {
+			$response = self::request( $version, $fields, $token );
 
-		// Si la version de la API no existe, reintenta sin version.
-		if ( is_wp_error( $response ) && $version && false !== stripos( $response->get_error_message(), 'version' ) ) {
-			$response = self::request( '', $fields, $token );
+			// Si la version de la API no existe, reintenta sin version.
+			if ( is_wp_error( $response ) && $version && false !== stripos( $response->get_error_message(), 'version' ) ) {
+				$response = self::request( '', $fields, $token );
+			}
 		}
 
 		if ( is_wp_error( $response ) ) {
@@ -548,6 +557,174 @@ class Libreria_Tres_Core_Instagram {
 		if ( 200 !== $code || ! isset( $body['data'] ) ) {
 			$message = isset( $body['error']['message'] ) ? $body['error']['message'] : __( 'Instagram no respondió.', 'libreriatres-core' );
 
+			return new WP_Error( 'instagram', $message );
+		}
+
+		return $body;
+	}
+
+	/**
+	 * Consulta publicaciones usando un token de Unified Login / Facebook Graph API (EAA...).
+	 * Descubre automaticamente el ID de la cuenta profesional de Instagram asociada.
+	 *
+	 * @param string $version Version de la API.
+	 * @param string $fields  Campos a pedir.
+	 * @param string $token   Token de acceso EAA...
+	 * @return array|WP_Error
+	 */
+	private static function request_facebook_graph( $version, $fields, $token ) {
+		$base = 'https://graph.facebook.com/' . ( $version ? trim( $version, '/' ) . '/' : '' );
+
+		$ig_id = self::discover_facebook_ig_account_id( $base, $token );
+
+		if ( is_wp_error( $ig_id ) ) {
+			// Ultimo intento directo sobre /me/media por si el token apunta directo a la cuenta de IG.
+			$direct = self::fb_get( $base . 'me/media', array( 'fields' => $fields, 'limit' => 12 ), $token );
+			if ( ! is_wp_error( $direct ) && isset( $direct['data'] ) ) {
+				return $direct;
+			}
+			return $ig_id;
+		}
+
+		$media = self::fb_get(
+			$base . rawurlencode( $ig_id ) . '/media',
+			array(
+				'fields' => $fields,
+				'limit'  => 12,
+			),
+			$token
+		);
+
+		if ( is_wp_error( $media ) ) {
+			return $media;
+		}
+
+		if ( ! isset( $media['data'] ) ) {
+			return new WP_Error( 'instagram', __( 'Instagram no devolvió publicaciones.', 'libreriatres-core' ) );
+		}
+
+		return $media;
+	}
+
+	/**
+	 * Descubre el ID de la cuenta profesional de Instagram vinculada a un token EAA...
+	 * Prueba Unified Login (/me/assigned_instagram_accounts) y paginas vinculadas (/me/accounts).
+	 *
+	 * @param string $base  URL base de graph.facebook.com con version.
+	 * @param string $token Token EAA...
+	 * @return string|WP_Error
+	 */
+	private static function discover_facebook_ig_account_id( $base, $token ) {
+		$target_user = strtolower( ltrim( (string) get_option( 'libreriatres_instagram', 'libreria.tres' ), '@' ) );
+		$candidates  = array();
+		$last_error  = null;
+
+		// 1) Unified Login (System User Access Token): /me/assigned_instagram_accounts.
+		$assigned = self::fb_get( $base . 'me/assigned_instagram_accounts', array( 'fields' => 'id,username' ), $token );
+		if ( is_wp_error( $assigned ) ) {
+			$last_error = $assigned;
+		} elseif ( ! empty( $assigned['data'] ) && is_array( $assigned['data'] ) ) {
+			foreach ( $assigned['data'] as $acc ) {
+				if ( ! empty( $acc['id'] ) ) {
+					$candidates[] = array(
+						'id'       => (string) $acc['id'],
+						'username' => isset( $acc['username'] ) ? strtolower( (string) $acc['username'] ) : '',
+					);
+				}
+			}
+		}
+
+		// 2) Paginas de Facebook vinculadas a una cuenta profesional de Instagram: /me/accounts.
+		if ( empty( $candidates ) ) {
+			$pages = self::fb_get(
+				$base . 'me/accounts',
+				array( 'fields' => 'instagram_business_account{id,username},connected_instagram_account{id,username}' ),
+				$token
+			);
+			if ( is_wp_error( $pages ) ) {
+				$last_error = $pages;
+			} elseif ( ! empty( $pages['data'] ) && is_array( $pages['data'] ) ) {
+				foreach ( $pages['data'] as $page ) {
+					foreach ( array( 'instagram_business_account', 'connected_instagram_account' ) as $key ) {
+						if ( ! empty( $page[ $key ]['id'] ) ) {
+							$candidates[] = array(
+								'id'       => (string) $page[ $key ]['id'],
+								'username' => isset( $page[ $key ]['username'] ) ? strtolower( (string) $page[ $key ]['username'] ) : '',
+							);
+						}
+					}
+				}
+			}
+		}
+
+		// 3) Business Portfolio (client_business_id -> owned/client instagram_accounts).
+		if ( empty( $candidates ) ) {
+			$me = self::fb_get( $base . 'me', array( 'fields' => 'id,client_business_id' ), $token );
+			if ( ! is_wp_error( $me ) && ! empty( $me['client_business_id'] ) ) {
+				$biz_id = (string) $me['client_business_id'];
+				foreach ( array( 'owned_instagram_accounts', 'client_instagram_accounts', 'instagram_accounts' ) as $edge ) {
+					$res = self::fb_get( $base . rawurlencode( $biz_id ) . '/' . $edge, array( 'fields' => 'id,username' ), $token );
+					if ( ! is_wp_error( $res ) && ! empty( $res['data'] ) && is_array( $res['data'] ) ) {
+						foreach ( $res['data'] as $acc ) {
+							if ( ! empty( $acc['id'] ) ) {
+								$candidates[] = array(
+									'id'       => (string) $acc['id'],
+									'username' => isset( $acc['username'] ) ? strtolower( (string) $acc['username'] ) : '',
+								);
+							}
+						}
+						if ( ! empty( $candidates ) ) {
+							break;
+						}
+					}
+				}
+			}
+		}
+
+		if ( empty( $candidates ) ) {
+			if ( is_wp_error( $last_error ) ) {
+				return $last_error;
+			}
+			return new WP_Error(
+				'instagram_no_account',
+				__( 'El token es válido, pero no se encontró ninguna cuenta profesional de Instagram asignada a ese token.', 'libreriatres-core' )
+			);
+		}
+
+		foreach ( $candidates as $cand ) {
+			if ( '' !== $target_user && $cand['username'] === $target_user ) {
+				return $cand['id'];
+			}
+		}
+
+		return $candidates[0]['id'];
+	}
+
+	/**
+	 * Ejecuta un GET contra graph.facebook.com.
+	 *
+	 * @param string $url    Endpoint completo.
+	 * @param array  $params Query params adicionales.
+	 * @param string $token  Token de acceso.
+	 * @return array|WP_Error
+	 */
+	private static function fb_get( $url, array $params, $token ) {
+		$params['access_token'] = $token;
+
+		$response = wp_remote_get(
+			add_query_arg( $params, $url ),
+			array( 'timeout' => 20 )
+		);
+
+		if ( is_wp_error( $response ) ) {
+			return $response;
+		}
+
+		$code = (int) wp_remote_retrieve_response_code( $response );
+		$body = json_decode( wp_remote_retrieve_body( $response ), true );
+
+		if ( 200 !== $code || ! is_array( $body ) || isset( $body['error'] ) ) {
+			$message = isset( $body['error']['message'] ) ? $body['error']['message'] : __( 'Meta Graph API no respondió.', 'libreriatres-core' );
 			return new WP_Error( 'instagram', $message );
 		}
 
